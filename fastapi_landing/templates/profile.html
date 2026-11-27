@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Личный профиль{% endblock %}
+{% block content %}
+    <h1 style="color: #5a1818;">Личный профиль</h1>
+    <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+        <img src="{{ user.avatar }}" alt="Аватар" style="width: 100px; height: 100px; object-fit: cover; border-radius: 50%; border: 2px solid #c59b27;" onerror="this.src='https://placehold.co'">
+        <div>
+            <p><strong>Логин:</strong> {{ user.username }}</p>
+            <p><strong>Роль в системе:</strong> {{ user.role }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top: 0;">Обновить аватар</h3>
+        <form action="/profile/avatar" method="post" enctype="multipart/form-data">
+            <input type="file" name="avatar" accept="image/*" required>
+            <button type="submit">Загрузить новый аватар</button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,10 @@
+username,hashed_password,avatar,role
+мсмч,$2b$12$Z4o/C66xTbKFAa1CPdU4SeAUXdi0uunEId2Ze5Qja21Ql8F6Hvk.2,https://placehold.co,admin
+123,$2b$12$uxOPfsF6eHF5Eh5k/UTv2uBmfZcO79FClPHWetwTPAPsP5k8Civua,https://placehold.co,reader
+1234,$2b$12$7d3NFI6s6M53CYgn7DhMMe/WSzQuXzQL9k0oasKWyP1lVl/1CHS9S,https://placehold.co,reader
+2132321,$2b$12$6BPGCVzCj64QVB0ZlowdKuANArOM4Un1rzhT6tGD4cEUAvOV0CqTy,https://placehold.co,reader
+1434324,$2b$12$whO.Alqd5B/yxCxLvp9wkuQth2e62OvkHIk5sTMBXrJrjDoEqUXLu,https://placehold.co,reader
+цйцу,$2b$12$UU/Z61quQHK7/1Z5dyeRseR6eUoBUOYngQW1pKY9aazn.PL.1dW0W,/static/factions/wei_sym.svg,reader
+23544334,$2b$12$gW63R3EzFzbOEE0DpAFMFuv.UetDKk8tZz/mRIzzJf4XM7lalswIC,/static/factions/wei_sym.svg,reader
+Vanya,$2b$12$IYnjddeOGfUwMmCEWsbwD.PB385DJCV7wBkiHk.lMATETI.hSobky,/static/factions/wei_sym.svg,reader
+Кунимен,$2b$12$m6D4dKqgv.Utumu/1AvB6uYskX8fp9Zpz1eRVOkzu3UACoK1M9ckm,"/static/avatars/Кунимен_1795808177554('347108401288192 (1) (1)', '.jpg')",reader

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Лор «Троецарствие» — Фракции{% endblock %}
+{% block content %}
+    <style>
+        .tab-btn { width: auto; padding: 6px 14px; background: #d6c7ab; color: #2c241b; font-size: 14px; }
+        .tab-btn.active { background: #7a2020; color: #ffffff; }
+        .faction-slide { display: none; border: 2px solid #c59b27; border-radius: 10px; background: #fff; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .faction-slide.active { display: block; }
+    </style>
+
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h1 style="margin-bottom: 5px; color: #5a1818;">Лор романа «Троецарствие»</h1>
+        <p style="color: #6e5d4f; margin-top: 0;">Интерактивная шпаргалка по ключевым фракциям Поднебесной</p>
+    </div>
+
+    {% if factions %}
+    <div class="carousel-wrapper" style="position: relative;">
+        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+            {% for f in factions %}
+                <button type="button" class="tab-btn {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}" onclick="goToSlide(Number(this.dataset.index))">
+                    {{ f.name }}
+                </button>
+            {% endfor %}
+        </div>
+
+        {% for f in factions %}
+        <div class="faction-slide {% if loop.first %}active{% endif %}">
+            
+            <div style="display: flex; align-items: center; gap: 15px; background: #2c241b; color: #f8e5b5; padding: 15px 25px;">
+                <img src="{{ f.symbol_img }}" alt="Символика {{ f.name }}" style="width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 2px solid #c59b27; background: #fff;">
+                <div>
+                    <h2 style="margin: 0; font-size: 24px;">{{ f.name }}</h2>
+                    <span style="font-size: 13px; color: #d6c7ab; font-family: Arial, sans-serif;">Фракция {{ loop.index }} из {{ factions|length }}</span>
+                </div>
+            </div>
+
+            <div style="width: 100%; height: 260px; overflow: hidden; background: #eee; border-bottom: 1px solid #dfd3bc;">
+                <img src="{{ f.main_img }}" alt="{{ f.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+
+            <div style="padding: 25px; line-height: 1.6;">
+                <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #dfd3bc;">
+                    <strong style="color: #7a2020;">🏰 Титульное место (столица / владения):</strong><br>
+                    <span>{{ f.capital }}</span>
+                </div>
+
+                <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #dfd3bc;">
+                    <strong style="color: #7a2020;">⚔️ Главные персонажи:</strong><br>
+                    <span>{{ f.characters }}</span>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #dfd3bc;">
+                    <div style="background: #eef7ee; padding: 12px; border-radius: 6px; border-left: 4px solid #27ae60;">
+                        <strong style="color: #1e8449;">➕ Сильные стороны:</strong>
+                        <p style="margin: 6px 0 0 0; font-size: 14px;">{{ f.strengths }}</p>
+                    </div>
+                    <div style="background: #fdf0ef; padding: 12px; border-radius: 6px; border-left: 4px solid #c0392b;">
+                        <strong style="color: #922b21;">➖ Слабые стороны:</strong>
+                        <p style="margin: 6px 0 0 0; font-size: 14px;">{{ f.weaknesses }}</p>
+                    </div>
+                </div>
+
+                <div style="background: #faf6ed; padding: 14px; border-radius: 6px; border: 1px solid #e6dac3;">
+                    <strong style="color: #5a1818;">📜 Роль и место в произведении:</strong>
+                    <p style="margin: 6px 0 0 0;">{{ f.role_in_story }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+            <button type="button" onclick="changeSlide(-1)" style="width: 180px;">⬅️ Предыдущая</button>
+            <button type="button" onclick="changeSlide(1)" style="width: 180px;">Следующая ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.faction-slide');
+        const tabs = document.querySelectorAll('.tab-btn');
+
+        function updateCarousel() {
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentSlide);
+            });
+            tabs.forEach((tab, idx) => {
+                tab.classList.toggle('active', idx === currentSlide);
+            });
+        }
+
+        function changeSlide(step) {
+            currentSlide = (currentSlide + step + slides.length) % slides.length;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+    </script>
+    {% else %}
+        <p style="text-align: center;">Фракции пока не добавлены. Администратор может создать их в панели управления.</p>
+    {% endif %}
+{% endblock %}

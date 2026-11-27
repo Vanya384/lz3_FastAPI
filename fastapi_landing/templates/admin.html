@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Управление фракциями{% endblock %}
+{% block content %}
+    <h1 style="color: #5a1818;">Панель администратора — Фракции «Троецарствия»</h1>
+    
+    <div class="card">
+        <h3 style="margin-top: 0;">➕ Добавить новую фракцию в карусель</h3>
+        <form action="/admin/add" method="post" enctype="multipart/form-data">
+            <label>Название фракции:</label>
+            <input type="text" name="name" placeholder="Например: Восстание Жёлтых повязок" required>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <label>Символика (герб / иконка):</label>
+                    <input type="file" name="symbol_file" accept="image/*">
+                </div>
+                <div>
+                    <label>Общее изображение (баннер):</label>
+                    <input type="file" name="main_file" accept="image/*">
+                </div>
+            </div>
+
+            <label>Титульное место (столица, регион):</label>
+            <input type="text" name="capital" placeholder="Например: Северный и Центральный Китай" required>
+
+            <label>Главные персонажи:</label>
+            <input type="text" name="characters" placeholder="Например: Чжан Цзяо, Чжан Бао, Чжан Лян" required>
+
+            <label>Сильные стороны:</label>
+            <textarea name="strengths" rows="2" placeholder="Военные, экономические или политические преимущества" required></textarea>
+
+            <label>Слабые стороны:</label>
+            <textarea name="weaknesses" rows="2" placeholder="Уязвимости и причины поражений" required></textarea>
+
+            <label>Роль и место в произведении:</label>
+            <textarea name="role_in_story" rows="3" placeholder="Значение фракции для сюжета и идеи романа" required></textarea>
+
+            <button type="submit">Добавить фракцию в карусель</button>
+        </form>
+    </div>
+
+    <h3>✏️ Редактирование существующих фракций</h3>
+    {% for f in factions %}
+        <div class="card">
+            <form action="/admin/edit/{{ f.id }}" method="post" enctype="multipart/form-data">
+                <h4 style="margin-top: 0; color: #5a1818;">Фракция #{{ f.id }}: {{ f.name }}</h4>
+                
+                <label>Название:</label>
+                <input type="text" name="name" value="{{ f.name }}" required>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label>Обновить символику (оставьте пустым, чтобы не менять):</label>
+                        <input type="file" name="symbol_file" accept="image/*">
+                    </div>
+                    <div>
+                        <label>Обновить общее изображение:</label>
+                        <input type="file" name="main_file" accept="image/*">
+                    </div>
+                </div>
+
+                <label>Титульное место:</label>
+                <input type="text" name="capital" value="{{ f.capital }}" required>
+
+                <label>Главные персонажи:</label>
+                <input type="text" name="characters" value="{{ f.characters }}" required>
+
+                <label>Сильные стороны:</label>
+                <textarea name="strengths" rows="2" required>{{ f.strengths }}</textarea>
+
+                <label>Слабые стороны:</label>
+                <textarea name="weaknesses" rows="2" required>{{ f.weaknesses }}</textarea>
+
+                <label>Роль и место в произведении:</label>
+                <textarea name="role_in_story" rows="3" required>{{ f.role_in_story }}</textarea>
+
+                <button type="submit">Сохранить изменения</button>
+            </form>
+            <form action="/admin/delete/{{ f.id }}" method="post">
+                <button type="submit" class="btn-danger">Удалить фракцию</button>
+            </form>
+        </div>
+    {% endfor %}
+{% endblock %}

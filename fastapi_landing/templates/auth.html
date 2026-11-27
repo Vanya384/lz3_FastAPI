@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Вход и Регистрация{% endblock %}
+{% block content %}
+    <h2 style="color: #5a1818;">Доступ к шпаргалке ограничен</h2>
+    <p>Пожалуйста, войдите или зарегистрируйтесь, чтобы просматривать материалы по лору «Троецарствия».</p>
+    
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+        <div class="card" style="flex: 1; min-width: 280px;">
+            <h3 style="margin-top: 0;">Вход</h3>
+            <form action="/login" method="post">
+                <label>Логин:</label>
+                <input type="text" name="username" placeholder="Введите логин" required>
+                <label>Пароль:</label>
+                <input type="password" name="password" placeholder="Введите пароль" required>
+                <button type="submit">Войти</button>
+            </form>
+        </div>
+
+        <div class="card" style="flex: 1; min-width: 280px;">
+            <h3 style="margin-top: 0;">Регистрация</h3>
+            <form action="/register" method="post" enctype="multipart/form-data">
+                <label>Придумайте логин:</label>
+                <input type="text" name="username" placeholder="Логин" required>
+                <label>Придумайте пароль:</label>
+                <input type="password" name="password" placeholder="Пароль" required>
+                <label>Аватар (необязательно):</label>
+                <input type="file" name="avatar" accept="image/*">
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll('input[type="text"], input[type="password"]');
+
+        for (let i = 0; i < inputs.length; i++) {
+            inputs[i].addEventListener('mouseover', function() {
+                this.style.position = 'fixed';
+                this.style.width = '240px';
+                this.style.zIndex = '999';
+
+                const maxX = window.innerWidth - 260;
+                const maxY = window.innerHeight - 60;
+
+                const randX = Math.floor(Math.random() * maxX);
+                const randY = Math.floor(Math.random() * maxY);
+
+                this.style.left = randX + 'px';
+                this.style.top = randY + 'px';
+            });
+        }
+    </script>
+{% endblock %}
